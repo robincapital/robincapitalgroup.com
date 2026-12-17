@@ -1365,6 +1365,13 @@
     .strat-charts figcaption { margin-top: 12px; font-family: 'JetBrains Mono', monospace;
       font-size: 11px; letter-spacing: 0.5px; color: var(--muted); }
 
+    .service-figs { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+    .service-fig { margin: 0; }
+    .service-fig-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .service-fig .chart-frame { border: 1px solid var(--border); background: var(--bg); overflow: hidden; }
+    .service-fig img { width: 100%; height: auto; display: block; }
+    .service-fig figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); line-height: 1.6; }
     .team-grid.two { grid-template-columns: repeat(2, 1fr); }
     .timeline.five { grid-template-columns: repeat(5, 1fr); }
 
@@ -1376,6 +1383,7 @@
       .services-grid { grid-template-columns: 1fr; }
       .audience-grid { grid-template-columns: 1fr; gap: 48px; }
       .strat-charts { grid-template-columns: 1fr; }
+      .service-figs { grid-template-columns: 1fr; }
       .team-grid.two { grid-template-columns: 1fr; }
       .timeline.five { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -1553,6 +1561,28 @@
           <p>Not sure where to start?</p>
           <a href="#contact" class="text-link">Start with a conversation →</a>
         </div>
+      </div>
+      <div class="service-figs">
+        <figure class="service-fig">
+          <p class="service-fig-label">Portfolio management</p>
+          <div class="chart-frame"><a href="rcg_mix_risk_map.jpg" target="_blank" rel="noopener" aria-label="Open full-size chart"><img src="rcg_mix_risk_map.jpg" alt="Chart: risk across every blend of RCG's three strategies, with conservative, balanced and growth model points" loading="lazy"></a></div>
+          <figcaption>Sizing the mix to your risk: every blend of the three strategies, shaded by risk</figcaption>
+        </figure>
+        <figure class="service-fig">
+          <p class="service-fig-label">Active mandate</p>
+          <div class="chart-frame"><a href="rcg_regime_map.jpg" target="_blank" rel="noopener" aria-label="Open full-size chart"><img src="rcg_regime_map.jpg" alt="Chart: market regimes identified by unsupervised clustering of monthly data, 2022 to 2026" loading="lazy"></a></div>
+          <figcaption>Reading the regime: market conditions grouped by an unsupervised model, and how the mandate responds</figcaption>
+        </figure>
+        <figure class="service-fig">
+          <p class="service-fig-label">Treasury and cash</p>
+          <div class="chart-frame"><a href="rcg_treasury_ladder.jpg" target="_blank" rel="noopener" aria-label="Open full-size chart"><img src="rcg_treasury_ladder.jpg" alt="Chart: illustrative five-year Treasury ladder with quarterly maturities" loading="lazy"></a></div>
+          <figcaption>Idle cash on a schedule: an illustrative ladder returning principal every quarter</figcaption>
+        </figure>
+        <figure class="service-fig">
+          <p class="service-fig-label">Planning</p>
+          <div class="chart-frame"><a href="rcg_planning_paths.jpg" target="_blank" rel="noopener" aria-label="Open full-size chart"><img src="rcg_planning_paths.jpg" alt="Chart: illustrative Monte Carlo of a family's wealth paths, saving to 65 then drawing income" loading="lazy"></a></div>
+          <figcaption>A plan built for more than one future: illustrative simulated paths for a sample family</figcaption>
+        </figure>
       </div>
     </div>
   </div>
