@@ -1373,7 +1373,11 @@
     .service-fig img { width: 100%; height: auto; display: block; }
     .service-fig figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); line-height: 1.6; }
     #outlook-callout { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 56px 40px; }
-    .outlook-inner { max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .outlook-inner { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 48px; }
+    .outlook-body { margin-bottom: 28px; }
+    .outlook-fig { margin: 0; }
+    .outlook-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--border); }
+    .outlook-fig figcaption { margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
     .outlook-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
     .outlook-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3vw, 38px); font-weight: 600; color: var(--cream); margin-bottom: 12px; }
     .outlook-body { font-size: 15px; color: var(--body); line-height: 1.8; max-width: 680px; }
@@ -1391,7 +1395,7 @@
       .strat-charts { grid-template-columns: 1fr; }
       .service-figs { grid-template-columns: 1fr; }
       #outlook-callout { padding: 48px 24px; }
-      .outlook-inner { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .outlook-inner { grid-template-columns: 1fr; gap: 32px; }
       .team-grid.two { grid-template-columns: 1fr; }
       .timeline.five { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -1747,12 +1751,16 @@
   <!-- ── SHORT-TERM CALLOUT: remove or replace when stale ── -->
   <div id="outlook-callout">
     <div class="outlook-inner">
-      <div>
+      <div class="outlook-text">
         <p class="outlook-label">From our desk · December 2026</p>
         <h2 class="outlook-title">Thoughts on 2027</h2>
         <p class="outlook-body">In November, markets moved into a higher-stress regime: rising short rates, a flat curve and equities below trend. We look at how we track regimes, and at what has historically followed this one.</p>
+        <a class="btn-ghost outlook-cta" href="https://robincapitalgroup.substack.com" target="_blank" rel="noopener"><!-- [UPDATE: link to the post once published] -->Read on Substack ↗</a>
       </div>
-      <a class="btn-ghost outlook-cta" href="https://robincapitalgroup.substack.com" target="_blank" rel="noopener"><!-- [UPDATE: link to the post once published] -->Read on Substack ↗</a>
+      <figure class="outlook-fig">
+        <a href="rcg_regime_market.jpg" target="_blank" rel="noopener" aria-label="Open full-size regime chart"><img src="rcg_regime_market.jpg" alt="Chart: market regimes since 2007 from FRED data, with the current high-stress regime marked" loading="lazy"></a>
+        <figcaption>Market regimes since 2007, from public FRED data. Describes conditions; not a forecast.</figcaption>
+      </figure>
     </div>
   </div>
 
