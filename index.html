@@ -1382,6 +1382,12 @@
     .outlook-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3vw, 38px); font-weight: 600; color: var(--cream); margin-bottom: 12px; }
     .outlook-body { font-size: 15px; color: var(--body); line-height: 1.8; max-width: 680px; }
     .outlook-cta { flex-shrink: 0; }
+    .service-ref-box { border: 1px solid var(--border); background: var(--bg2); padding: 40px 36px; aspect-ratio: 16 / 10; display: flex; flex-direction: column; justify-content: center; }
+    .service-ref-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--cream); margin-bottom: 14px; }
+    .service-ref-body { font-size: 15px; color: var(--body); line-height: 1.8; margin-bottom: 20px; max-width: 520px; }
+    .js-reveal .outlook-fig { opacity: 0; transform: translateY(28px) scale(0.98); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .js-reveal .outlook-fig.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js-reveal .outlook-fig { opacity: 1; transform: none; transition: none; } }
     .team-grid.two { grid-template-columns: repeat(2, 1fr); }
     .timeline.five { grid-template-columns: repeat(5, 1fr); }
 
@@ -1394,6 +1400,7 @@
       .audience-grid { grid-template-columns: 1fr; gap: 48px; }
       .strat-charts { grid-template-columns: 1fr; }
       .service-figs { grid-template-columns: 1fr; }
+      .service-ref-box { aspect-ratio: auto; padding: 32px 24px; }
       #outlook-callout { padding: 48px 24px; }
       .outlook-inner { grid-template-columns: 1fr; gap: 32px; }
       .team-grid.two { grid-template-columns: 1fr; }
@@ -1580,10 +1587,13 @@
           <div class="chart-frame"><a href="rcg_mix_risk_map.jpg" target="_blank" rel="noopener" aria-label="Open full-size chart"><img src="rcg_mix_risk_map.jpg" alt="Chart: risk across every blend of RCG's three strategies, with conservative, balanced and growth model points" loading="lazy"></a></div>
           <figcaption>Sizing the mix to your risk: every blend of the three strategies, shaded by risk</figcaption>
         </figure>
-        <figure class="service-fig">
+        <figure class="service-fig service-ref">
           <p class="service-fig-label">Active mandate</p>
-          <div class="chart-frame"><a href="rcg_regime_market.jpg" target="_blank" rel="noopener" aria-label="Open full-size chart"><img src="rcg_regime_market.jpg" alt="Chart: market regimes since 2007 from FRED data on volatility, rates, credit, the dollar and equity trend, with the current regime marked" loading="lazy"></a></div>
-          <figcaption>Tracking the regime we're in: market conditions since 2007 from public FRED data, grouped by an unsupervised model, with today marked</figcaption>
+          <div class="service-ref-box">
+            <p class="service-ref-title">Tracking the regime we're in</p>
+            <p class="service-ref-body">Every month we sort market conditions into regimes using public data on volatility, rates, credit, the dollar and trend. The mandate adjusts as the regime shifts. Right now: high stress, rates rising.</p>
+            <a href="#outlook-callout" class="text-link">See the regime chart ↓</a>
+          </div>
         </figure>
         <figure class="service-fig">
           <p class="service-fig-label">Treasury and cash</p>
@@ -2032,5 +2042,16 @@
     }
 
   </script>
+<script>
+  (function () {
+    var fig = document.querySelector('.outlook-fig');
+    if (!fig || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js-reveal');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { fig.classList.add('is-visible'); io.disconnect(); } });
+    }, { threshold: 0.25 });
+    io.observe(fig);
+  })();
+</script>
 </body>
 </html>
