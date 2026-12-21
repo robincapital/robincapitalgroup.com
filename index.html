@@ -1341,6 +1341,8 @@
     .services-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr);
       gap: 1px; background: var(--border); border: 1px solid var(--border); }
     .service-tile { background: var(--bg); padding: 36px 32px; transition: background 0.2s; }
+    .service-tile.soon h3 { color: var(--muted); }
+    .soon-tag { display: inline-block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold2); border: 1px solid var(--gold); padding: 3px 8px; margin-bottom: 14px; }
     .service-tile:hover { background: var(--bg2); }
     .service-tile h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600;
       color: var(--cream); margin-bottom: 10px; }
@@ -1572,9 +1574,10 @@
           <h3>Treasury and cash</h3>
           <p>Treasury ladders for cash sitting idle at the bank. Liquid, transparent, built around when you need it.</p>
         </div>
-        <div class="service-tile">
+        <div class="service-tile soon">
+          <span class="soon-tag">Coming in 2027</span>
           <h3>Planning</h3>
-          <p>Retirement, liquidity and family planning, led by Ashley Schott and tied to your portfolio.</p>
+          <p>Retirement, liquidity and family planning, to be led by Ashley Schott alongside your portfolio. Not yet offered; ask us to let you know when it opens.</p>
         </div>
         <div class="service-tile">
           <h3>For advisors</h3>
@@ -1604,10 +1607,13 @@
           <div class="chart-frame"><a href="rcg_treasury_ladder.jpg" target="_blank" rel="noopener" aria-label="Open full-size chart"><img src="rcg_treasury_ladder.jpg" alt="Chart: illustrative five-year Treasury ladder with quarterly maturities" loading="lazy"></a></div>
           <figcaption>Idle cash on a schedule: an illustrative ladder returning principal every quarter</figcaption>
         </figure>
-        <figure class="service-fig">
+        <figure class="service-fig service-ref">
           <p class="service-fig-label">Planning</p>
-          <div class="chart-frame"><a href="rcg_planning_odds.jpg" target="_blank" rel="noopener" aria-label="Open full-size chart"><img src="rcg_planning_odds.jpg" alt="Chart: illustrative chance a retirement portfolio lasts from 65 to 95, by yearly spending rate and stock/bond mix" loading="lazy"></a></div>
-          <figcaption>How long the money lasts: illustrative odds by spending rate and mix, age 65 to 95</figcaption>
+          <div class="service-ref-box">
+            <p class="service-ref-title">Coming in 2027</p>
+            <p class="service-ref-body">A planning practice led by Ashley Schott: retirement, liquidity and family planning, built to work alongside your portfolio. It isn't offered yet. If you'd like to hear when it opens, get in touch.</p>
+            <a href="#contact" class="text-link">Ask to be notified →</a>
+          </div>
         </figure>
       </div>
     </div>
@@ -1803,11 +1809,11 @@
       <div class="team-card">
         <div class="team-initial">A</div>
         <div class="team-name">Ashley Schott</div>
-        <div class="team-title">Managing Director, Planning &amp; Chief Compliance Officer</div>
-        <p class="team-bio-preview">Leads planning and client relationships. Years in wealth management and retirement planning in Chicago at Citibank, Wayne Hummer Investments and Wintrust before joining RCG.</p>
+        <div class="team-title">Managing Director &amp; Chief Compliance Officer</div>
+        <p class="team-bio-preview">Leads client relationships, and will lead RCG's planning practice when it opens in 2027. Years in wealth management and retirement planning in Chicago at Citibank, Wayne Hummer Investments and Wintrust before joining RCG.</p>
         <div class="team-bio-full" id="bio-ashley">
           <p style="margin-bottom:12px;">A University of British Columbia alumna, Ashley worked in a dedicated wealth management and retirement planning capacity alongside one of the most successful advisory practices in the Chicago area, earning her Series 7, Series 66, Illinois Life &amp; Health and Registered Paraplanner designation.</p>
-          <p>At RCG, Ashley holds her Series 65 as a registered Investment Advisor Representative. She leads the firm's planning work and client relationships, and as Chief Compliance Officer oversees RIA registrations, regulatory filings and ongoing compliance with SEC and state requirements.</p>
+          <p>At RCG, Ashley holds her Series 65 as a registered Investment Advisor Representative. She leads client relationships and will head the firm's planning practice when it opens in 2027. As Chief Compliance Officer, she oversees RIA registrations, regulatory filings and ongoing compliance with SEC and state requirements.</p>
         </div>
         <button class="team-read-more" onclick="toggleBio('bio-ashley', this)">Read more <span class="arrow">↓</span></button>
       </div>
