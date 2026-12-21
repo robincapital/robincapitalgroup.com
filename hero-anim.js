@@ -19,7 +19,7 @@
   }
 
   // children lists for the limb tree
-  var kids;
+  var kids, landPos = null;
   function prep() {
     kids = S.limbs.map(function () { return []; });
     S.limbs.forEach(function (l, i) { if (l[0] >= 0) kids[l[0]].push(i); });
@@ -59,10 +59,12 @@
       var ang = l[1] + sway + ang0, L = l[2] * ease(f), pts = [x, y], cx = x, cy = y;
       for (var s = 0; s < 3; s++) { var a = ang + l[5 + s]; cx += L / 3 * Math.cos(a); cy -= L / 3 * Math.sin(a); pts.push(cx, cy); }
       byDepth[d].push(pts, l[3] * sc);
+      if (i === S.land) landPos = [cx, cy, f];
       var ch = kids[i];
       if (!ch.length) { if (f >= 1) tips.push(cx, cy); return; }
       for (var c = 0; c < ch.length; c++) rec(ch[c], cx, cy, ang0 + sway);
     }
+    landPos = null;
     rec(0, gx, gy - th, 0);
     ctx.lineCap = 'round';
     for (d = D; d >= 0; d--) {
@@ -127,7 +129,7 @@
   }
   var WING_ROOT = [[-0.017, -0.033], [0.142, -0.092]];
   function drawRobin(x, y, rot, t, flying) {
-    var f = flap(t, flying), down = 0.35 + 0.65 * f;             // gentle: wings dip to ~35% and back
+    var f = flap(t, true), down = flying * (0.35 + 0.65 * f) + (1 - flying) * 0.45;   // folded = 45%
     ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(S.robinScale, S.robinScale);
     ctx.fillStyle = '#C9A227';
     S.robin.forEach(function (poly, k) {
@@ -137,7 +139,9 @@
         if (k < 2) { var r = WING_ROOT[k]; py = r[1] + (py - r[1]) * down; px = r[0] + (px - r[0]) * (0.85 + 0.15 * Math.abs(down)); }
         i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
       });
-      ctx.closePath(); ctx.fill();
+      ctx.closePath();
+      ctx.lineJoin = 'round'; ctx.lineWidth = 0.07; ctx.strokeStyle = '#0A0A0A'; ctx.stroke();   // keeps it readable over branches
+      ctx.fill();
     });
     ctx.restore();
   }
@@ -183,10 +187,26 @@
     drawTree(ease(clamp(g * 1.02)), t);
     var q = ease(clamp((t - 0.6) / (INTRO - 0.6)));
     drawPath(Math.max(q, 0.001));
-    var h = pathAt(Math.max(q, 0.001)), bob = g >= 1 ? Math.sin(t * 1.6) * 5 : Math.sin(t * 2.4) * 2.5;
-    var rx = h[0] + 60 * q, ry = h[1] - 12 * q + bob - 1.5 * (1 - flap(t, q < 1));
-    if (q >= 1) { rx = S.robinEnd[0] + Math.sin(t * 0.5) * 6; ry = S.robinEnd[1] + bob; }
-    drawRobin(rx, ry, (q < 1 ? h[2] * 0.6 : 0) + Math.sin(t * 1.1) * 0.03, t, q < 1);
+    var h = pathAt(Math.max(q, 0.001)), bob = Math.sin(t * 2.4) * 2.5;
+    var LAND0 = INTRO, LAND1 = INTRO + 2.6, perchOff = 13;
+    if (q < 1) {
+      drawRobin(h[0] + 60 * q, h[1] - 12 * q + bob - 1.5 * (1 - flap(t, true)), h[2] * 0.6 + Math.sin(t * 1.1) * 0.03, t, 1);
+    } else if (landPos) {
+      var sx0 = h[0] + 60, sy0 = h[1] - 12, tx = landPos[0], ty = landPos[1] - perchOff;
+      var u = clamp((t - LAND0) / (LAND1 - LAND0)), e = ease(u);
+      if (u < 1) {
+        // short rising glide to the branch: control point keeps it from dipping
+        var cx = (sx0 + tx) / 2, cy = Math.min(sy0, ty) - 30;
+        var x = (1 - e) * (1 - e) * sx0 + 2 * (1 - e) * e * cx + e * e * tx;
+        var y = (1 - e) * (1 - e) * sy0 + 2 * (1 - e) * e * cy + e * e * ty;
+        var fold = clamp((u - 0.75) / 0.25);                     // wings fold on touchdown
+        drawRobin(x, y + Math.sin(t * 2.4) * 2 * (1 - u), -0.12 * (1 - u), t, 1 - fold);
+      } else {
+        // perched: rides the branch, wings folded, an occasional small head tilt
+        var p6 = (t - LAND1) % 7, tilt = p6 < 0.9 ? Math.sin(p6 / 0.9 * Math.PI) * 0.08 : 0;
+        drawRobin(tx, ty, tilt, t, 0);
+      }
+    }
   }
 
   function go() {
