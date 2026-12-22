@@ -1416,7 +1416,22 @@
     @media (min-width: 901px) and (max-width: 1100px) {
       .services-grid { grid-template-columns: repeat(2, 1fr); }
     }
-  </style>
+      #subscribe-section { padding: 96px 48px; border-top: 1px solid var(--border); background: #0d0c0a; }
+    .subscribe-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; }
+    .subscribe-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .subscribe-check { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 8px; font-size: 13px; color: var(--muted); cursor: pointer; line-height: 1.5; }
+    .subscribe-check input { accent-color: var(--gold); margin-top: 3px; }
+    .form-optional { text-transform: none; letter-spacing: 0; opacity: .7; }
+    .form-msg { margin-top: 16px; font-size: 13px; font-family: 'JetBrains Mono', monospace; letter-spacing: .5px; }
+    .form-msg.ok { color: var(--gold); } .form-msg.err { color: #c0392b; }
+    .subscribe-fine { margin-top: 18px; font-size: 11px; color: var(--muted); opacity: .75; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    @media (max-width: 860px) {
+      #subscribe-section { padding: 64px 22px; }
+      .subscribe-inner { grid-template-columns: 1fr; gap: 28px; }
+      .subscribe-form .form-row { grid-template-columns: 1fr; }
+    }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -1612,7 +1627,7 @@
           <div class="service-ref-box">
             <p class="service-ref-title">Coming in 2027</p>
             <p class="service-ref-body">A planning practice led by Ashley Schott: retirement, liquidity and family planning, built to work alongside your portfolio. It isn't offered yet. If you'd like to hear when it opens, get in touch.</p>
-            <a href="#contact" class="text-link">Ask to be notified →</a>
+            <a href="#subscribe" class="text-link" onclick="var c=document.getElementById('sf-planning'); if(c) c.checked=true;">Ask to be notified →</a>
           </div>
         </figure>
       </div>
@@ -1868,6 +1883,40 @@
   </div>
 
   <!-- ── CONTACT ───────────────────────────────────── -->
+  <!-- ── SUBSCRIBE ─────────────────────────────────── -->
+  <span class="anchor" id="subscribe"></span>
+  <section id="subscribe-section">
+    <div class="subscribe-inner">
+      <div class="subscribe-copy">
+        <p class="section-label">Notes from the desk</p>
+        <h2 class="section-title">Hear what we're watching</h2>
+        <p class="section-body">A few times a quarter: short notes on rates, the regime we're in and the themes we're positioned for, plus news from the firm. No spam, and you can unsubscribe in one click.</p>
+      </div>
+      <form id="subscribe-form" class="subscribe-form" onsubmit="subscribe(event)" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="sf-name">Name</label>
+            <input type="text" id="sf-name" name="name" class="form-input" placeholder="Your name" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sf-email">Email</label>
+            <input type="email" id="sf-email" name="email" class="form-input" placeholder="your@email.com" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:20px;">
+          <label class="form-label" for="sf-phone">Phone <span class="form-optional">(optional)</span></label>
+          <input type="tel" id="sf-phone" name="phone" class="form-input" placeholder="For a call back, never texts" autocomplete="tel">
+        </div>
+        <label class="subscribe-check"><input type="checkbox" id="sf-planning" name="planning" value="Planning"> Also tell me when RCG's planning practice opens in 2027</label>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="form-submit" id="sf-btn"><span id="sf-text">Subscribe</span><span id="sf-spin" style="display:none;">Subscribing...</span></button>
+        <p id="sf-ok" class="form-msg ok" style="display:none;">✓ You're on the list. Thank you.</p>
+        <p id="sf-err" class="form-msg err" style="display:none;">Please enter your name and a valid email.</p>
+        <p class="subscribe-fine">Occasional emails from Robin Capital Group LLC, a Registered Investment Advisor. Not investment advice.</p>
+      </form>
+    </div>
+  </section>
+
   <span class="anchor" id="contact"></span>
   <div id="contact-section">
     <div class="contact-inner">
@@ -1909,6 +1958,10 @@
             </div>
           </div>
           <div class="form-group" style="margin-top:20px;">
+            <label class="form-label" for="cf-phone">Phone <span class="form-optional">(optional)</span></label>
+            <input type="tel" id="cf-phone" name="phone" class="form-input" placeholder="Best number to reach you" autocomplete="tel">
+          </div>
+          <div class="form-group" style="margin-top:20px;">
             <label class="form-label" for="cf-type">I am a</label>
             <select id="cf-type" name="inquiry_type" class="form-input form-select" required>
               <option value="" disabled selected>Select one</option>
@@ -1923,6 +1976,7 @@
             <label class="form-label" for="cf-msg">Message</label>
             <textarea id="cf-msg" name="message" class="form-input form-textarea" placeholder="Tell us how we can help..." required></textarea>
           </div>
+          <label class="subscribe-check"><input type="checkbox" id="cf-subscribe"> Also send me Notes from the desk</label>
           <button type="submit" class="form-submit" id="submit-btn">
             <span id="submit-text">Send Message</span>
             <span id="submit-spinner" style="display:none;">Sending...</span>
@@ -1986,6 +2040,33 @@
   </footer>
 
   <!-- EmailJS -->
+  <script>
+    // ── MAILING LIST (Google Sheet web app) ──
+    var RCG_LIST_URL = ''; // [UPDATE: paste the Apps Script web app URL ending in /exec]
+
+    function logToList(fields) {
+      if (!RCG_LIST_URL) return Promise.resolve();
+      const body = new URLSearchParams(Object.assign({ page: location.pathname }, fields));
+      return fetch(RCG_LIST_URL, { method: 'POST', mode: 'no-cors', body: body }).catch(() => {});
+    }
+
+    function subscribe(e) {
+      e.preventDefault();
+      const f = document.getElementById('subscribe-form');
+      const name = f.name.value.trim(), email = f.email.value.trim();
+      const ok = document.getElementById('sf-ok'), err = document.getElementById('sf-err');
+      ok.style.display = 'none'; err.style.display = 'none';
+      if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.style.display = 'block'; return; }
+      const btn = document.getElementById('sf-btn');
+      btn.disabled = true;
+      document.getElementById('sf-text').style.display = 'none';
+      document.getElementById('sf-spin').style.display = 'inline';
+      logToList({ source: 'Website sign-up', name: name, email: email, phone: f.phone.value.trim(),
+                  interest: f.planning.checked ? 'Notes from the desk, Planning' : 'Notes from the desk', subscribe: 'yes', website: f.website.value })
+        .then(() => { ok.style.display = 'block'; f.reset(); })
+        .finally(() => { btn.disabled = false; document.getElementById('sf-text').style.display = 'inline'; document.getElementById('sf-spin').style.display = 'none'; });
+    }
+  </script>
   <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
     // ── EMAILJS CONFIG ──
@@ -2009,6 +2090,10 @@
       success.style.display = 'none';
       error.style.display   = 'none';
 
+      logToList({ source: 'Contact form', name: document.getElementById('cf-name').value, email: document.getElementById('cf-email').value,
+                  phone: document.getElementById('cf-phone').value, type: document.getElementById('cf-type').value,
+                  message: document.getElementById('cf-msg').value, interest: document.getElementById('cf-subscribe').checked ? 'Notes from the desk' : '',
+                  subscribe: document.getElementById('cf-subscribe').checked ? 'yes' : 'no' });
       emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, '#contact-form')
         .then(() => {
           spinner.style.display = 'none';
