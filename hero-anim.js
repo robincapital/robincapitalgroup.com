@@ -55,7 +55,7 @@
     function rec(i, x, y, ang0) {
       var l = S.limbs[i], d = l[4], lev = D - d, f = clamp(gl - lev);
       if (f <= 0) return;
-      var sway = 0.018 * wind * (1 + lev * 0.35) * (0.6 + 0.4 * Math.sin(t * 1.7 + i * 0.37));
+      var sway = (cv.clientWidth < 700 ? 0.034 : 0.018) * wind * (1 + lev * 0.35) * (0.6 + 0.4 * Math.sin(t * 1.7 + i * 0.37));
       var ang = l[1] + sway + ang0, L = l[2] * ease(f), pts = [x, y], cx = x, cy = y;
       for (var s = 0; s < 3; s++) { var a = ang + l[5 + s]; cx += L / 3 * Math.cos(a); cy -= L / 3 * Math.sin(a); pts.push(cx, cy); }
       byDepth[d].push(pts, l[3] * sc);
@@ -210,12 +210,16 @@
   }
 
   function go() {
+    if (ready >= 3 && cv.style.opacity !== '1') { resize(); render(elapsed); cv.style.opacity = '1'; }   // show the opening frame right away
+    if (!inView || document.hidden) return;
+    if (hiddenAt && elapsed > INTRO && Date.now() - hiddenAt > 8000) elapsed = 0;   // replay the intro after time away
+    hiddenAt = 0;
     if (ready < 3) return;
     cv.style.opacity = '1';
     if (!running) { running = true; raf = requestAnimationFrame(frame); }
   }
-  function stop() { running = false; cancelAnimationFrame(raf); if (start !== null) start = null, paused = true; }
-  var paused = false, elapsed = 0;
+  function stop() { if (running) hiddenAt = Date.now(); running = false; cancelAnimationFrame(raf); if (start !== null) start = null, paused = true; }
+  var paused = false, elapsed = 0, hiddenAt = 0, inView = false;
   // keep time continuous across pauses
   var _frame = frame;
   frame = function (now) {
@@ -234,8 +238,9 @@
   dim.onload = lit.onload = function () { ready++; go(); };
   dim.src = pre + 'base_dim.webp'; lit.src = pre + 'base_lit.webp';
   window.addEventListener('resize', function () { if (S) resize(); });
+  if (!('IntersectionObserver' in window)) inView = true;
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else stop(); }); }, { threshold: 0.05 }).observe(cv);
+    new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.intersectionRatio >= 0.5; if (inView) go(); else stop(); }); }, { threshold: [0, 0.5] }).observe(cv);
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else go(); });
 })();
